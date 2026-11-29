@@ -70,7 +70,7 @@ async function login(u,p){u=u.trim().toLowerCase();const email=EM(u);
  S.uid=r.data.user.id;await start();return ''}
 function loginView(){$('#app').innerHTML=`<div class="login">${BAND}${LOGO.replace('<svg','<svg class="lg"')}<h2>Uratul</h2><p class="sub">Lista, ruta și banii pentru urat și colindat, într-un singur loc.</p>
 <form data-a="login"><label>Utilizator</label><input name="u" autocomplete="username" autocapitalize="none" required><label>Parolă</label><input name="p" type="password" autocomplete="current-password" required>
-<button class="btn w" style="margin-top:18px">Intră</button><div class="err" id="err"></div><p class="sub" style="text-align:center;margin-top:14px">Prep. top prepmd.online</p></form></div>`}
+<button class="btn w" style="margin-top:18px">Intră</button><div class="err" id="err"></div><p class="sub" style="text-align:center;margin-top:14px">Prima dată: utilizator admin, parola admin</p></form></div>`}
 async function start(){
  try{await load()}catch(e){const c=JSON.parse(localStorage.cache||'null');if(!c){toast('Nu m-am putut conecta. Verifică config.js și internetul.');return loginView()}Object.assign(S,c)}
  S.me=S.profiles.find(p=>p.id==S.uid);
@@ -150,7 +150,7 @@ const A={
  prole:e=>{const p=S.profiles.find(x=>x.id==e.dataset.id);if(p.id==S.uid)return toast('Nu îți poți schimba propriul rol.');p.role=p.role=='admin'?'user':'admin';sb.from('profiles').update({role:p.role}).eq('id',p.id).then(render)},
  hform:e=>{const h=S.houses.find(x=>x.id==e.dataset.id)||{},ds=ydays(),ex=S.visits.filter(v=>v.house_id==h.id);
   modal(`<h2>${h.id?'Modifică casa':'Casă nouă'}</h2><form data-a="hsave" data-id="${h.id||''}"><label>Nume (familia)</label><input name="name" value="${esc(h.name||'')}" required>
-  <label>Adresă</label><input name="address" value="${esc(h.address||'')}">
+  <label>Adresă (scrie și alege din listă, pinul se pune singur)</label><input name="address" autocomplete="off" value="${esc(h.address||'')}"><div class="sug" id="sug"></div>
   <label>Pin exact: lipește linkul din Google Maps sau coordonate</label><input name="maps" placeholder="https://maps.app.goo.gl/... sau 47.76,27.92" value="${hasC(h)?h.lat+','+h.lng:''}"><button type="button" class="b" style="margin-top:8px" data-a="geo">${ic('pin')}Folosește locația mea</button>${h.id?`<button type="button" class="b" style="margin:8px 0 0 6px" data-a="pinset" data-id="${h.id}">${ic('pin')}Pune pin pe hartă</button>`:''}
   <div class="two"><div><label>Telefon</label><input name="phone" type="tel" value="${esc(h.phone||'')}"></div><div><label>Stare</label><select name="contact" style="width:100%">${Object.entries(CT).map(([k,v])=>`<option value="${k}" ${h.contact==k?'selected':''}>${v}</option>`).join('')}</select></div>
   <div><label>Instagram</label><input name="instagram" value="${esc(h.instagram||'')}" placeholder="@nume"></div><div><label>Facebook</label><input name="facebook" value="${esc(h.facebook||'')}" placeholder="link sau nume"></div>
@@ -172,6 +172,7 @@ const F={
  xadd:f=>{w('expenses','ins',{id:uid(),label:f.label.value,amount:+f.amount.value,currency:f.cur.value||'MDL',day:f.day.value||null});render()},
  hsave:f=>{const id=f.dataset.id||uid(),m=parseMap(f.maps.value),n=k=>f[k].value.trim()||null;
   w('houses','ins',{id,name:f.name.value.trim(),address:n('address'),lat:m?m[0]:null,lng:m?m[1]:null,phone:n('phone'),instagram:n('instagram'),facebook:n('facebook'),contact:f.contact.value,est_amount:f.est.value===''?null:+f.est.value,est_currency:f.cur.value.trim()||'MDL',last_amount:f.last.value===''?null:+f.last.value,notes:n('notes')});
+  if(!m&&n('address'))autopin(id).then(r=>{if(r===true)toast('Pin pus automat pe adresă.');else if(r===false)toast('Pin pus pe stradă, nu am găsit numărul. Verifică pe hartă.');else toast('Nu am găsit adresa. Pune pinul pe hartă.');render()});
   const ch=[...f.querySelectorAll('[name=d]:checked')].map(x=>x.value);
   S.visits.filter(v=>v.house_id==id&&!ch.includes(v.day)&&pend(v)).forEach(v=>w('visits','del',v));
   ch.filter(d=>!S.visits.some(v=>v.house_id==id&&v.day==d)).forEach(d=>schedule(id,d,f.time.value,f.urg.checked));close();render()},

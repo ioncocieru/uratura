@@ -76,7 +76,7 @@ label{display:block;font-size:12.5px;font-weight:500;color:var(--mut);margin:14p
 body.mp{overflow:hidden;height:100dvh;padding-bottom:0}
 main.mapm{max-width:none;padding:10px 12px 0;height:calc(100dvh - 56px - env(safe-area-inset-top) - 62px - env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .mapbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;flex:none}
-#map{flex:1;min-height:260px;border-radius:var(--rad);border:1px solid var(--line);position:relative;z-index:0;overflow:hidden;background:#e9edea}
+#lmap{flex:1;min-height:260px;border-radius:var(--rad);border:1px solid var(--line);position:relative;z-index:0;overflow:hidden;background:#e9edea}
 .mapmsg{padding:28px 20px;text-align:center;color:var(--mut)}
 .pinbar{display:flex;gap:10px;align-items:center;background:var(--al);color:var(--a);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;flex:none}
 .mk{position:relative;width:44px;display:flex;flex-direction:column;align-items:center}
@@ -86,3 +86,9 @@ main.mapm{max-width:none;padding:10px 12px 0;height:calc(100dvh - 56px - env(saf
 .leaflet-popup-content{margin:12px 14px;font:14px/1.4 Inter,system-ui,sans-serif;min-width:200px}.leaflet-popup-content .lk{margin:8px 0 0}
 @media(min-width:700px){#modal:not(:empty){align-items:center}.sheet{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+
+.sug{margin-top:-1px}.sug .sg{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-top:0;background:#fff;padding:11px 12px;font-size:14px}
+.sug .sg:first-child{border-top:1px solid var(--line);border-radius:10px 10px 0 0}.sug .sg:last-child{border-radius:0 0 10px 10px}.sug .sg:active{background:var(--bg)}
+.sug em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--a);background:var(--al);padding:2px 7px;border-radius:6px;white-space:nowrap}.sug em.ex{color:var(--g);background:var(--gl)}
+.bn{display:none;position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.92);color:var(--r);border:1px solid var(--r);border-radius:5px;padding:0 5px;font:700 11px/16px Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.bn.bl{color:#2563eb;border-color:#2563eb}.zh .bn{display:block}
