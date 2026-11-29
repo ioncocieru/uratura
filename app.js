@@ -70,7 +70,7 @@ async function login(u,p){u=u.trim().toLowerCase();const email=EM(u);
  S.uid=r.data.user.id;await start();return ''}
 function loginView(){$('#app').innerHTML=`<div class="login">${BAND}${LOGO.replace('<svg','<svg class="lg"')}<h2>Uratul</h2><p class="sub">Lista, ruta și banii pentru urat și colindat, într-un singur loc.</p>
 <form data-a="login"><label>Utilizator</label><input name="u" autocomplete="username" autocapitalize="none" required><label>Parolă</label><input name="p" type="password" autocomplete="current-password" required>
-<button class="btn w" style="margin-top:18px">Intră</button><div class="err" id="err"></div><p class="sub" style="text-align:center;margin-top:14px">Prima dată: utilizator admin, parola admin</p></form></div>`}
+<button class="btn w" style="margin-top:18px">Intră</button><div class="err" id="err"></div><p class="sub" style="text-align:center;margin-top:14px">prepmd.online</p></form></div>`}
 async function start(){
  try{await load()}catch(e){const c=JSON.parse(localStorage.cache||'null');if(!c){toast('Nu m-am putut conecta. Verifică config.js și internetul.');return loginView()}Object.assign(S,c)}
  S.me=S.profiles.find(p=>p.id==S.uid);
